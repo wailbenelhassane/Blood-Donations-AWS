@@ -1,0 +1,19 @@
+{
+  "Name": "blood-donations-daily-by-country",
+  "Role": "arn:aws:iam::100966445267:role/LabRole",
+  "Command": {
+    "Name": "glueetl",
+    "ScriptLocation": "s3://datalake-blood-donations-100966445267/scripts/blood_aggregation_daily.py",
+    "PythonVersion": "3"
+  },
+  "DefaultArguments": {
+    "--database": "blood_donations_db",
+    "--table": "blood_donations",
+    "--output_path": "s3://datalake-blood-donations-100966445267/processed/daily_by_country/",
+    "--enable-continuous-cloudwatch-log": "true",
+    "--spark-event-logs-path": "s3://datalake-blood-donations-100966445267/logs/"
+  },
+  "GlueVersion": "4.0",
+  "NumberOfWorkers": 2,
+  "WorkerType": "G.1X"
+}

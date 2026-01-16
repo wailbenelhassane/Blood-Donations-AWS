@@ -1,0 +1,7 @@
+{
+  "S3Targets": [
+    {
+      "Path": "s3://datalake-blood-donations-100966445267/raw/blood_donations/"
+    }
+  ]
+}
